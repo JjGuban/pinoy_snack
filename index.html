@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Retro Pinoy Snack Ordering</title>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #F4D8CD;
+        margin: 0;
+        padding: 0;
+    }
+
+    header {
+        background-color: #3A2E39;
+        color: #F4D8CD;
+        text-align: center;
+        padding: 20px 0;
+        font-size: 28px;
+        font-weight: bold;
+        width: 100%;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        letter-spacing: 1px;
+    }
+
+    .container {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 40px;
+        padding: 40px;
+    }
+
+    .menu {
+        width: 60%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 25px;
+    }
+
+    .snack-item {
+        background-color: #EDB183;
+        border: 2px solid #3A2E39;
+        border-radius: 12px;
+        padding: 15px;
+        width: 220px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        text-align: center;
+        transition: 0.3s;
+    }
+
+    .snack-item:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+    }
+
+    img {
+        width: 180px;
+        height: 180px;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    h2 {
+        color: #3A2E39;
+        margin: 10px 0 5px 0;
+        font-size: 20px;
+    }
+
+    p.price {
+        margin: 0;
+        font-weight: bold;
+        color: #1E555C;
+    }
+
+    .order-panel {
+        background-color: #EDB183;
+        border: 2px solid #3A2E39;
+        border-radius: 12px;
+        box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+        width: 320px;
+        padding: 25px;
+        text-align: center;
+    }
+
+    .order-panel h3 {
+        color: #3A2E39;
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+    label {
+        font-weight: 500;
+        color: #3A2E39;
+    }
+
+    input[type="number"] {
+        border: 1px solid #3A2E39;
+        border-radius: 6px;
+        padding: 5px;
+        width: 80px;
+        text-align: center;
+        margin: 5px;
+        background-color: #F4D8CD;
+        color: #3A2E39;
+        font-weight: bold;
+    }
+
+    button {
+        background-color: #1E555C;
+        color: #F4D8CD;
+        border: none;
+        border-radius: 6px;
+        padding: 10px 20px;
+        font-weight: bold;
+        margin-top: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #163f44;
+    }
+
+    #result {
+        font-weight: bold;
+        margin-top: 15px;
+    }
+
+    #result.success {
+        color: #1E555C;
+    }
+
+    #result.error {
+        color: #F15152;
+    }
+
+    .total-display {
+        margin-top: 10px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #1E555C;
+    }
+
+    .receipt {
+        background-color: #F4D8CD;
+        border-radius: 8px;
+        padding: 10px;
+        margin-top: 15px;
+        text-align: left;
+        font-size: 14px;
+        display: none;
+        border: 1px dashed #3A2E39;
+    }
+
+    .receipt h4 {
+        text-align: center;
+        color: #3A2E39;
+        margin-bottom: 5px;
+    }
+
+    .receipt p {
+        margin: 2px 0;
+        color: #3A2E39;
+    }
+
+</style>
+</head>
+<body>
+
+<header>Retro Pinoy Snack Ordering</header>
+
+<div class="container">
+    <div class="menu">
+        <div class="snack-item">
+            <img src="https://ever.ph/cdn/shop/files/100000007341-Chocnut-Milk-Choco-King-200g-200909_2a185183-968c-49d7-837b-34d9b530adc9.jpg?v=1740363975" alt="Choc Nut">
+            <h2>Choc Nut Bar Mix</h2>
+            <p class="price">₱15 each</p>
+        </div>
+
+        <div class="snack-item">
+            <img src="https://tindahannimangpilousa.com/cdn/shop/files/IMG_6428.jpg?v=1694470212" alt="Pompoms">
+            <h2>Pompoms Cheese Snack</h2>
+            <p class="price">₱10 each</p>
+        </div>
+
+        <div class="snack-item">
+            <img src="https://cdn0.woolworths.media/content/wowproductimages/large/172110.jpg" alt="Chickadees">
+            <h2>Chickadees Crackers</h2>
+            <p class="price">₱12 each</p>
+        </div>
+    </div>
+
+    <div class="order-panel">
+        <h3>Order Summary</h3>
+        <form id="orderForm" onsubmit="placeOrder(event)">
+            <p><label>Choc Nut Qty: <input type="number" id="qty_chocnut" min="0" value="0" oninput="updateTotal()"></label></p>
+            <p><label>Pompoms Qty: <input type="number" id="qty_pompoms" min="0" value="0" oninput="updateTotal()"></label></p>
+            <p><label>Chickadees Qty: <input type="number" id="qty_chickadees" min="0" value="0" oninput="updateTotal()"></label></p>
+            <hr>
+            <p class="total-display">Total: ₱<span id="total">0</span></p>
+            <p><label>Cash: ₱<input type="number" id="cash" min="0"></label></p>
+            <button type="submit">Pay Now</button>
+        </form>
+        <p id="result"></p>
+
+        <div class="receipt" id="receipt">
+            <h4>🧾 Receipt</h4>
+            <div id="receipt-content"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+const prices = { chocnut: 15, pompoms: 10, chickadees: 12 };
+
+function updateTotal() {
+    const qty_chocnut = parseInt(document.getElementById('qty_chocnut').value) || 0;
+    const qty_pompoms = parseInt(document.getElementById('qty_pompoms').value) || 0;
+    const qty_chickadees = parseInt(document.getElementById('qty_chickadees').value) || 0;
+
+    const total = qty_chocnut * prices.chocnut + qty_pompoms * prices.pompoms + qty_chickadees * prices.chickadees;
+    document.getElementById('total').textContent = total;
+}
+
+async function placeOrder(event) {
+    event.preventDefault();
+
+    const order = {
+        chocnut: parseInt(document.getElementById('qty_chocnut').value) || 0,
+        pompoms: parseInt(document.getElementById('qty_pompoms').value) || 0,
+        chickadees: parseInt(document.getElementById('qty_chickadees').value) || 0,
+        cash: parseFloat(document.getElementById('cash').value)
+    };
+
+    try {
+        const response = await fetch('api.php?action=placeOrder', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(order)
+        });
+
+        const result = await response.json();
+        const resultBox = document.getElementById('result');
+        const receiptBox = document.getElementById('receipt');
+        const receiptContent = document.getElementById('receipt-content');
+
+        if (response.ok && result.success) {
+            resultBox.className = 'success';
+            resultBox.textContent = `✅ Order successful! Total: ₱${result.total}, Change: ₱${result.change}`;
+            
+            // Show receipt
+            receiptContent.innerHTML = `
+                <p>Choc Nut x ${order.chocnut} = ₱${order.chocnut * prices.chocnut}</p>
+                <p>Pompoms x ${order.pompoms} = ₱${order.pompoms * prices.pompoms}</p>
+                <p>Chickadees x ${order.chickadees} = ₱${order.chickadees * prices.chickadees}</p>
+                <hr>
+                <p><strong>Total:</strong> ₱${result.total}</p>
+                <p><strong>Cash:</strong> ₱${order.cash}</p>
+                <p><strong>Change:</strong> ₱${result.change}</p>
+            `;
+            receiptBox.style.display = 'block';
+        } else {
+            resultBox.className = 'error';
+            resultBox.textContent = `⚠️ ${result.error}`;
+            receiptBox.style.display = 'none';
+        }
+    } catch (err) {
+        const resultBox = document.getElementById('result');
+        resultBox.className = 'error';
+        resultBox.textContent = 'Error: ' + err.message;
+    }
+}
+</script>
+
+</body>
+</html>
